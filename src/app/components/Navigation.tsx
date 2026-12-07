@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Zap } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
   { id: 'contact', label: 'Contact' },
@@ -12,38 +11,15 @@ const NAV_ITEMS = [
 export default function Navigation() {
   const [activeTab, setActiveTab] = useState('home');
   const [isMobile, setIsMobile] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isLight = document.documentElement.classList.contains('light');
-      setTheme(isLight ? 'light' : 'dark');
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    if (next === 'light') {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-      localStorage.setItem('theme', 'dark');
-    }
-  };
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
       const mid = window.scrollY + window.innerHeight / 3;
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const s = document.getElementById(NAV_ITEMS[i].id);
+      const allIds = ['home', ...NAV_ITEMS.map(i => i.id)];
+      for (let i = allIds.length - 1; i >= 0; i--) {
+        const s = document.getElementById(allIds[i]);
         if (s && s.offsetTop <= mid) {
-          setActiveTab(NAV_ITEMS[i].id);
+          setActiveTab(allIds[i]);
           break;
         }
       }
@@ -61,70 +37,58 @@ export default function Navigation() {
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-[#020617]/90 backdrop-blur-md border-b border-white/5 py-3.5 shadow-lg shadow-black/20' 
-          : 'bg-transparent border-b border-white/0 py-5'
-      }`}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="sticky top-0 z-50 bg-[#5FE3EC] border-b-[2.5px] border-[#0A0A0A]"
     >
-      {/* Logo */}
-      <div className="flex items-center">
+      <div className="max-w-[1180px] mx-auto px-7 h-[72px] flex items-center justify-between">
+        {/* Logo */}
         <button
           onClick={() => scrollTo('home')}
-          className="text-lg font-display tracking-widest font-bold text-[var(--color-text)] hover:text-sky-400 transition-colors uppercase cursor-none"
+          className="flex items-center gap-3 font-display font-extrabold text-[21px] tracking-[-0.01em] text-[#0A0A0A] cursor-none"
           data-hover-label="HOME"
         >
-          &lt;SuryaP /&gt;
+          <span className="grid place-items-center w-[38px] h-[38px] bg-[#0A0A0A] text-[#5FE3EC] rounded-[10px]">
+            <Zap size={19} fill="currentColor" />
+          </span>
+          <span>SURYA.DEV</span>
+        </button>
+
+        {/* Desktop Navigation Menu */}
+        <nav className="hidden md:flex items-center gap-[30px]">
+          {NAV_ITEMS.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(item.id)}
+                data-hover-label={item.label.toUpperCase()}
+                className={`font-display font-bold text-[16px] text-[#0A0A0A] cursor-none hover:underline decoration-[3px] underline-offset-[6px] ${
+                  active ? 'underline' : ''
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+
+          <button
+            onClick={() => scrollTo('contact')}
+            data-hover-label="HIRE"
+            className="neo-btn neo-btn-dark px-5 py-2.5 text-[16px] cursor-none"
+          >
+            Hire me
+          </button>
+        </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setIsMobile(!isMobile)}
+          className="md:hidden neo-btn p-2 text-[#0A0A0A] cursor-none"
+          data-hover-label={isMobile ? 'CLOSE' : 'MENU'}
+        >
+          {isMobile ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
-
-      {/* Desktop Navigation Menu */}
-      <nav className="hidden md:flex items-center gap-8">
-        {NAV_ITEMS.map((item) => {
-          const active = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => scrollTo(item.id)}
-              data-hover-label={item.label.toUpperCase()}
-              className="relative py-1 font-mono text-xs md:text-sm tracking-[0.18em] uppercase transition-colors duration-250 cursor-none"
-              style={{ color: active ? 'var(--theme-text)' : 'var(--theme-muted)' }}
-            >
-              <span className="hover:text-[var(--theme-text)] transition-colors duration-200">
-                {item.label}
-              </span>
-              
-              {/* Subtle slide underline for active element */}
-              {active && (
-                <motion.div
-                  layoutId="navActiveUnderline"
-                  className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-sky-400"
-                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                />
-              )}
-            </button>
-          );
-        })}
-
-        {/* Theme Toggle Button next to Contact */}
-        <button
-          onClick={toggleTheme}
-          data-hover-label="THEME"
-          className="p-2 ml-2 text-[var(--theme-muted)] hover:text-[var(--theme-text)] transition-all cursor-none border border-white/5 theme-border-strong rounded bg-transparent"
-        >
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-      </nav>
-
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsMobile(!isMobile)}
-        className="md:hidden p-2 text-slate-400 hover:text-white transition-colors cursor-none"
-        data-hover-label={isMobile ? "CLOSE" : "MENU"}
-      >
-        {isMobile ? <X size={20} /> : <Menu size={20} />}
-      </button>
 
       {/* Mobile Dropdown Panel */}
       <AnimatePresence>
@@ -134,19 +98,19 @@ export default function Navigation() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="absolute top-full left-0 right-0 bg-[#020617] border-b border-white/5 overflow-hidden md:hidden shadow-xl"
+            className="bg-white border-b-[2.5px] border-[#0A0A0A] overflow-hidden md:hidden"
           >
-            <div className="px-6 py-4 flex flex-col gap-1">
+            <div className="px-6 py-4 flex flex-col gap-2">
               {NAV_ITEMS.map((item) => {
                 const active = activeTab === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => scrollTo(item.id)}
-                    className={`w-full text-left py-3.5 px-4 font-mono text-xs tracking-[0.15em] uppercase rounded-lg transition-colors ${
-                      active 
-                        ? 'bg-white/5 text-white' 
-                        : 'text-slate-400 hover:text-white hover:bg-white/5'
+                    className={`w-full text-left py-3 px-4 font-display font-bold text-base rounded-xl border-[2px] transition-colors ${
+                      active
+                        ? 'bg-[#5FE3EC] border-[#0A0A0A] text-[#0A0A0A]'
+                        : 'border-transparent text-[#0A0A0A] hover:bg-[#A8F1F5]'
                     }`}
                   >
                     {item.label}
@@ -154,13 +118,11 @@ export default function Navigation() {
                 );
               })}
 
-              {/* Mobile theme toggle */}
               <button
-                onClick={toggleTheme}
-                className="w-full flex items-center justify-between py-3.5 px-4 font-mono text-xs tracking-[0.15em] uppercase rounded-lg text-slate-400 hover:text-white hover:bg-white/5"
+                onClick={() => scrollTo('contact')}
+                className="neo-btn neo-btn-dark w-full py-3 mt-1 text-base"
               >
-                <span>Theme: {theme === 'dark' ? 'Light' : 'Dark'}</span>
-                {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                Hire me
               </button>
             </div>
           </motion.div>

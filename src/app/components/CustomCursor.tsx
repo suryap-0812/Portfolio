@@ -17,12 +17,12 @@ export default function CustomCursor() {
 
         if (state === 'hover') {
             if (labelText) {
-                // Larger hover state with background filling for readability of labels
-                gsap.to(r, { width: 90, height: 90, duration: 0.3, ease: 'power2.out' });
+                // Larger hover state with crisp white fill and black border for readability
+                gsap.to(r, { width: 92, height: 92, duration: 0.3, ease: 'power2.out' });
                 gsap.to(rv, { 
-                    backgroundColor: 'rgba(56, 189, 248, 0.12)', 
-                    borderColor: 'rgba(56, 189, 248, 0.7)', 
-                    borderWidth: 1.5, 
+                    backgroundColor: 'rgba(255, 255, 255, 0.92)', 
+                    borderColor: '#0A0A0A', 
+                    borderWidth: 2.5, 
                     duration: 0.3, 
                     ease: 'power2.out' 
                 });
@@ -30,11 +30,11 @@ export default function CustomCursor() {
                 gsap.to(l, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(1.2)' });
             } else {
                 // Subtle hover scale for normal links/buttons
-                gsap.to(r, { width: 70, height: 70, duration: 0.3, ease: 'power2.out' });
+                gsap.to(r, { width: 64, height: 64, duration: 0.3, ease: 'power2.out' });
                 gsap.to(rv, { 
-                    backgroundColor: 'rgba(255, 255, 255, 0.08)', 
-                    borderColor: 'rgba(56, 189, 248, 0.5)', 
-                    borderWidth: 1.5, 
+                    backgroundColor: 'rgba(255, 255, 255, 0.35)', 
+                    borderColor: '#0A0A0A', 
+                    borderWidth: 2, 
                     duration: 0.3, 
                     ease: 'power2.out' 
                 });
@@ -43,11 +43,11 @@ export default function CustomCursor() {
             gsap.to(d, { scale: 0, duration: 0.2, ease: 'power2.out' });
         } else if (state === 'click') {
             // Squeeze/implode visual feedback
-            gsap.to(r, { width: 60, height: 60, duration: 0.2, ease: 'power3.out' });
+            gsap.to(r, { width: 54, height: 54, duration: 0.2, ease: 'power3.out' });
             gsap.to(rv, { 
-                backgroundColor: 'rgba(56, 189, 248, 0.22)', 
-                borderColor: 'rgba(56, 189, 248, 0.95)', 
-                borderWidth: 2,
+                backgroundColor: 'rgba(10, 10, 10, 0.2)', 
+                borderColor: '#0A0A0A', 
+                borderWidth: 2.5,
                 duration: 0.2, 
                 ease: 'power3.out' 
             });
@@ -55,11 +55,11 @@ export default function CustomCursor() {
             gsap.to(l, { scale: 0, opacity: 0, duration: 0.15, ease: 'power2.out' });
         } else {
             // Reset to normal state
-            gsap.to(r, { width: 36, height: 36, duration: 0.3, ease: 'power2.out' });
+            gsap.to(r, { width: 34, height: 34, duration: 0.3, ease: 'power2.out' });
             gsap.to(rv, { 
                 backgroundColor: 'transparent', 
-                borderColor: 'rgba(56, 189, 248, 0.45)', 
-                borderWidth: 1.5, 
+                borderColor: '#0A0A0A', 
+                borderWidth: 2, 
                 duration: 0.3, 
                 ease: 'power2.out' 
             });
@@ -183,7 +183,7 @@ export default function CustomCursor() {
                     position: 'fixed',
                     left: 0, top: 0,
                     width: 8, height: 8,
-                    background: '#38bdf8',
+                    background: '#0A0A0A',
                     borderRadius: '50%',
                     pointerEvents: 'none',
                     zIndex: 9999,
@@ -195,7 +195,7 @@ export default function CustomCursor() {
                 style={{
                     position: 'fixed',
                     left: 0, top: 0,
-                    width: 36, height: 36,
+                    width: 34, height: 34,
                     borderRadius: '50%',
                     pointerEvents: 'none',
                     zIndex: 9998,
@@ -212,7 +212,7 @@ export default function CustomCursor() {
                         position: 'absolute',
                         inset: 0,
                         borderRadius: '50%',
-                        border: '1.5px solid rgba(56, 189, 248, 0.45)',
+                        border: '2px solid #0A0A0A',
                         pointerEvents: 'none',
                     }}
                 />
@@ -220,11 +220,11 @@ export default function CustomCursor() {
                 <div
                     ref={labelRef}
                     style={{
-                        fontFamily: '"Fira Code", monospace',
+                        fontFamily: '"JetBrains Mono", monospace',
                         fontSize: '9px',
-                        fontWeight: 650,
-                        letterSpacing: '0.12em',
-                        color: '#38bdf8',
+                        fontWeight: 700,
+                        letterSpacing: '0.1em',
+                        color: '#0A0A0A',
                         opacity: 0,
                         transform: 'scale(0)',
                         pointerEvents: 'none',

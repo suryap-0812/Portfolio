@@ -75,70 +75,65 @@ export default function Timeline3D() {
   }, []);
 
   return (
-    <div className="relative py-12 theme-bg">
-      <div className="max-w-4xl mx-auto px-6">
-        
-        {/* Header */}
-        <div className="mb-20 text-left">
-          <p className="font-mono text-xs md:text-sm tracking-[0.3em] uppercase mb-3 text-slate-500">
-            // Achievements & Certifications
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl font-black text-white uppercase tracking-tight">
-            Timeline
-          </h2>
+    <div className="relative pt-4">
+      {/* Header */}
+      <div className="mb-10 text-left">
+        <h3 className="font-display text-2xl md:text-3xl font-extrabold text-[#0A0A0A] uppercase tracking-[-0.03em]">
+          Achievements &amp; Timeline
+        </h3>
+      </div>
+
+      {/* Timeline Container */}
+      <div ref={containerRef} className="relative pl-20 md:pl-36 py-4">
+
+        {/* Vertical line track */}
+        <div
+          className="absolute left-[62px] md:left-[114px] top-0 bottom-0 w-[3px]"
+          style={{ background: 'rgba(10, 10, 10, 0.2)' }}
+        >
+          <div ref={trackRef} className="w-full h-full bg-[#0A0A0A] origin-top" />
         </div>
 
-        {/* Timeline Container */}
-        <div ref={containerRef} className="relative pl-24 md:pl-44 py-6">
+        {/* Indicator Dot */}
+        <div
+          ref={indicatorRef}
+          className="absolute left-[54px] md:left-[106px] top-0 w-5 h-5 rounded-full border-[2.5px] border-[#0A0A0A] flex items-center justify-center z-20 pointer-events-none bg-[#5FE3EC]"
+        >
+          <div className="w-2 h-2 bg-[#0A0A0A] rounded-full" />
+        </div>
 
-          {/* Vertical line track */}
-          <div className="absolute left-[72px] md:left-[136px] top-0 bottom-0 w-[1.5px]"
-            style={{ background: 'rgba(255, 255, 255, 0.05)' }}>
-            <div ref={trackRef} className="w-full h-full bg-sky-400 origin-top" />
-          </div>
-
-          {/* Indicator Dot */}
-          <div
-            ref={indicatorRef}
-            className="absolute left-[66px] md:left-[130px] top-0 w-3.5 h-3.5 rounded-full border border-sky-400 flex items-center justify-center z-20 pointer-events-none bg-[#020617]"
-          >
-            <div className="w-1.5 h-1.5 bg-sky-400 rounded-full" />
-          </div>
-
-          {/* Timeline Items */}
-          <div className="flex flex-col gap-16">
-            {ACHIEVEMENTS.map((a, i) => (
-              <div
-                key={i}
-                ref={el => itemRefs.current[i] = el}
-                className="relative flex items-center gap-6 group cursor-none"
-                data-hover-label="AWARD"
-              >
-                {/* Year Marker (Left of the line) */}
-                <div className="absolute -left-[85px] md:-left-[145px] w-[50px] text-right">
-                  <div className="font-mono text-sm tracking-[0.2em] text-slate-500">
-                    {a.year}
-                  </div>
-                </div>
-
-                {/* Node Dot on the line */}
-                <div className="absolute -left-[41px] top-1/2 -translate-y-1/2">
-                  <div className="w-2 h-2 rounded-full bg-slate-800 border border-slate-700" />
-                </div>
-
-                {/* Content */}
-                <div className="text-left">
-                  <h4 className="font-display font-bold text-base md:text-lg text-slate-200 group-hover:text-white transition-colors">
-                    {a.role}
-                  </h4>
-                  <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-slate-500 mt-1">
-                    {a.org}
-                  </p>
-                </div>
+        {/* Timeline Items */}
+        <div className="flex flex-col gap-6">
+          {ACHIEVEMENTS.map((a, i) => (
+            <div
+              key={i}
+              ref={el => itemRefs.current[i] = el}
+              className="relative flex items-center gap-6 group cursor-none"
+              data-hover-label="AWARD"
+            >
+              {/* Year Marker (Left of the line) */}
+              <div className="absolute -left-[82px] md:-left-[136px] w-[54px] text-right">
+                <span className="inline-block font-mono text-xs font-bold bg-white border-2 border-[#0A0A0A] rounded-full px-2.5 py-0.5 text-[#0A0A0A]">
+                  {a.year}
+                </span>
               </div>
-            ))}
-          </div>
 
+              {/* Node Dot on the line */}
+              <div className="absolute -left-[25px] md:-left-[33px] top-1/2 -translate-y-1/2">
+                <div className="w-3 h-3 rounded-full bg-white border-2 border-[#0A0A0A]" />
+              </div>
+
+              {/* Content Card */}
+              <div className="neo-card px-6 py-4 w-full text-left">
+                <h4 className="font-display font-extrabold text-base md:text-lg text-[#0A0A0A]">
+                  {a.role}
+                </h4>
+                <p className="font-mono text-xs uppercase tracking-wider text-[#555555] font-semibold mt-1">
+                  {a.org}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>
