@@ -304,8 +304,10 @@
             background-position: 200% 0;
         }
     }
+}
 
-    /* Neo-brutalist primitives */
+/* ─── Neo-Brutalist Components ─── */
+@layer components {
     .neo-card {
         background: var(--wh);
         border: var(--b);
@@ -344,6 +346,9 @@
         background: var(--ink);
         color: var(--wh);
     }
+}
+
+@layer utilities {
 
     .neo-hl {
         color: var(--wh);

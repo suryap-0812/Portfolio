@@ -59,7 +59,7 @@ function TypingTerminal() {
 export default function Hero() {
   return (
     <section id="home" className="relative pt-[60px] pb-[84px] overflow-hidden">
-      <div className="max-w-[1180px] mx-auto px-7 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-14 items-center">
+      <div className="w-full max-w-[1600px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 xl:gap-14 items-center">
         
         {/* Left Column: Typography & Content */}
         <div className="flex flex-col justify-center text-left">

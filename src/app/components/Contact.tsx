@@ -24,8 +24,8 @@ export default function Contact() {
 
   return (
     <>
-      <section id="contact" className="relative pb-16 px-7">
-        <div className="max-w-[1180px] mx-auto">
+      <section id="contact" className="relative pb-16 px-4 md:px-8">
+        <div className="w-full max-w-[1600px] mx-auto">
           <div className="bg-white border-[2.5px] border-[#0A0A0A] rounded-[24px] shadow-[12px_12px_0_#0A0A0A] p-8 md:p-14">
 
             {/* Header */}

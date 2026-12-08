@@ -40,7 +40,7 @@ export default function Navigation() {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="sticky top-0 z-50 bg-[#5FE3EC] border-b-[2.5px] border-[#0A0A0A]"
     >
-      <div className="max-w-[1180px] mx-auto px-7 h-[72px] flex items-center justify-between">
+      <div className="w-full max-w-[1600px] mx-auto px-4 md:px-8 h-[72px] flex items-center justify-between">
         {/* Logo */}
         <button
           onClick={() => scrollTo('home')}

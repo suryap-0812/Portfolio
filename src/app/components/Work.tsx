@@ -172,8 +172,8 @@ export default function Work() {
   const [activeProject, setActiveProject] = useState<typeof PROJECTS[0] | null>(null);
 
   return (
-    <section id="work" className="relative pb-[100px] px-7">
-      <div className="max-w-[1180px] mx-auto">
+    <section id="work" className="relative pb-[100px] px-4 md:px-8">
+      <div className="w-full max-w-[1600px] mx-auto">
         
         {/* Header */}
         <h2 className="font-display font-extrabold text-[clamp(36px,5vw,60px)] leading-[1] tracking-[-0.04em] uppercase text-[#0A0A0A] mb-11 text-left">
