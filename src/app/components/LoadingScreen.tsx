@@ -7,7 +7,7 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     let startTime: number | null = null;
-    const duration = 2200; // Counter takes 2.2 seconds
+    const duration = 900; // Fast, crisp load counter
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;

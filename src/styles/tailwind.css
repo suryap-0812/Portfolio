@@ -308,16 +308,22 @@
 
 /* ─── Neo-Brutalist Components ─── */
 @layer components {
+    /* Neo-brutalist primitives */
     .neo-card {
         background: var(--wh);
         border: var(--b);
         border-radius: 16px;
         box-shadow: var(--sh);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.18s ease;
     }
     .neo-card:hover {
         transform: translate(-3px, -3px);
         box-shadow: 8px 8px 0 var(--ink);
+        background-color: #F4FEFF;
+    }
+    .neo-card:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--ink);
     }
 
     .neo-btn {

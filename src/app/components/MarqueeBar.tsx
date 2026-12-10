@@ -4,7 +4,20 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SKILLS = ['C++', 'Java', 'JavaScript', 'React', 'Node.js', 'Spring Boot', 'PostgreSQL'];
+const SKILLS = [
+  'Python',
+  'C++',
+  'Machine Learning',
+  'Deep Learning',
+  'LLMs',
+  'Agentic AI',
+  'RAG',
+  'FastAPI',
+  'Docker',
+  'Kubernetes',
+  'AWS',
+  'PostgreSQL',
+];
 
 export default function MarqueeBar() {
     const trackRef = useRef<HTMLDivElement>(null);

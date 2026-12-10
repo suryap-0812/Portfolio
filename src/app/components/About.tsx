@@ -1,115 +1,223 @@
-import { useRef } from 'react';
-import { Code, Server, Database, Wrench, BookOpen, Trophy } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+  Brain,
+  Code,
+  Cloud,
+  Container,
+  Server,
+  Database,
+  Cpu,
+  Wrench,
+  Layout,
+  Compass,
+} from 'lucide-react';
+import {
+  PERSONAL_INFO,
+  SKILL_CATEGORIES,
+  LEARNING_DOMAINS,
+} from '../data/portfolioData';
 import Timeline3D from './Timeline3D';
 
-const SKILLS = [
-  { icon: Code, title: 'Languages', desc: 'C++, C, Java, JavaScript, HTML, CSS, Python', tag: 'LAN' },
-  { icon: Server, title: 'Technologies', desc: 'Spring Boot, NodeJS, Express, ReactJS, TailwindCSS, Django', tag: 'TEC' },
-  { icon: Database, title: 'Databases', desc: 'SQL, MongoDB', tag: 'DBS' },
-  { icon: Wrench, title: 'Tools', desc: 'Git, GitHub, Postman, Docker', tag: 'TLS' },
-  { icon: BookOpen, title: 'Core Concepts', desc: 'Data Structures & Algorithms, OOP, DBMS', tag: 'DYN' },
-  { icon: Trophy, title: 'Profiles', desc: 'Leetcode: 1551 Max Rating, 133 solved · Skillrack: 1009 solved', tag: 'PRF' },
-];
+const CATEGORY_ICONS: Record<string, typeof Brain> = {
+  'AI / ML & Intelligent Systems': Brain,
+  'Programming Languages': Code,
+  'Cloud Computing': Cloud,
+  'DevOps & Infrastructure': Container,
+  'Backend Development': Server,
+  Databases: Database,
+  'Core Computer Science': Cpu,
+  'Developer Tools': Wrench,
+  'Frontend Development': Layout,
+};
 
 export default function About() {
-  const ref = useRef<HTMLDivElement>(null);
-
   return (
-    <section id="about" ref={ref} className="relative py-[100px] px-4 md:px-8">
-      <div className="w-full max-w-[1600px] mx-auto">
+    <section id="about" className="relative py-[96px] px-4 md:px-8">
+      <div className="w-full max-w-[1600px] mx-auto space-y-24">
 
-        {/* Section Heading */}
-        <h2 className="font-display font-extrabold text-[clamp(36px,5vw,60px)] leading-[1] tracking-[-0.04em] uppercase text-[#0A0A0A] mb-11 max-w-[14em] text-left">
-          Student by day, builder the rest of it.
-        </h2>
+        {/* ─── 1. About Me ─── */}
+        <div>
+          <h2 className="font-display font-extrabold text-[clamp(34px,4.8vw,58px)] leading-[1] tracking-[-0.04em] uppercase text-[#0A0A0A] mb-10 text-left">
+            About Me
+          </h2>
 
-        {/* Bio + Facts 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 items-start mb-20">
-          <div className="text-left space-y-5 font-body text-[18px] text-[#0A0A0A] leading-[1.65]">
-            <p>
-              I’m a full stack developer intern studying Computer Science at Sri Eshwar College of Engineering (2024–2028). I like taking an idea from a database table all the way to a screen someone enjoys using.
-            </p>
-            <p>
-              Recently, I worked as a Full Stack Intern at Aptitude Guru Hem, where I developed an integrated role-based College ERP platform supporting online UPI payments and automated attendance flows. I solve problems in C++ and Java, and ship products with React, Node.js, Spring Boot, and PostgreSQL.
-            </p>
-          </div>
-
-          <div className="grid gap-[18px] text-left">
-            <div className="neo-card px-6 py-[22px]">
-              <small className="block font-bold text-[14px] text-[#555555]">Role</small>
-              <b className="font-display text-[21px] font-extrabold tracking-[-0.01em] text-[#0A0A0A]">Full Stack Developer Intern</b>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 xl:gap-14 items-start">
+            <div className="neo-card p-7 md:p-9 text-left">
+              <span className="inline-block font-mono text-xs font-bold uppercase bg-[#5FE3EC] border-2 border-[#0A0A0A] rounded-full px-3 py-0.5 text-[#0A0A0A] mb-5">
+                Engineering Background &amp; Direction
+              </span>
+              <p className="font-body text-[17.5px] md:text-[18.5px] text-[#0A0A0A] leading-[1.7] font-medium">
+                I&apos;m a Computer Science undergraduate passionate about building intelligent systems and solving real-world problems through technology. My interests span Machine Learning, Deep Learning, LLMs, and Agentic AI, backed by a foundation in software engineering, cloud computing, and DevOps. I enjoy exploring new technologies, developing practical projects, and continuously strengthening my core computer science fundamentals.
+              </p>
             </div>
-            <div className="neo-card px-6 py-[22px]">
-              <small className="block font-bold text-[14px] text-[#555555]">Campus</small>
-              <b className="font-display text-[21px] font-extrabold tracking-[-0.01em] text-[#0A0A0A]">Sri Eshwar College of Engineering</b>
-            </div>
-            <div className="neo-card px-6 py-[22px]">
-              <small className="block font-bold text-[14px] text-[#555555]">Main stack</small>
-              <b className="font-display text-[21px] font-extrabold tracking-[-0.01em] text-[#0A0A0A]">React, Node.js, Spring Boot, PostgreSQL</b>
-            </div>
-          </div>
-        </div>
 
-        {/* Stats Row */}
-        <div className="editorial-grid grid-cols-1 md:grid-cols-3 mb-20">
-          {[
-            { label: 'Selected Systems Built', value: '10+', ref: 'SYS.01' },
-            { label: 'Completed Credentials', value: '04', ref: 'CRE.02' },
-            { label: 'Coding Challenges', value: '1142+', ref: 'DSA.03' },
-          ].map((s, i) => (
-            <div key={i} className="grid-cell flex flex-col justify-between text-left min-h-[160px]">
-              <div className="flex justify-between items-center font-mono text-xs font-bold text-[#555555]">
-                <span>{s.ref}</span>
-                <span className="bg-[#5FE3EC] border-2 border-[#0A0A0A] rounded-full px-2.5 py-0.5 text-[#0A0A0A]">
-                  OK
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+              <motion.div whileTap={{ y: -4 }} className="neo-card px-6 py-5 sm:col-span-2">
+                <small className="block font-bold text-[13px] uppercase tracking-wider text-[#555555]">
+                  Primary Positioning
+                </small>
+                <b className="font-display text-[19px] md:text-[21px] font-extrabold tracking-[-0.01em] text-[#0A0A0A]">
+                  {PERSONAL_INFO.positioning}
+                </b>
+              </motion.div>
+
+              <motion.div whileTap={{ y: -4 }} className="neo-card px-6 py-5">
+                <small className="block font-bold text-[13px] uppercase tracking-wider text-[#555555]">
+                  Education
+                </small>
+                <b className="font-display text-[17px] font-extrabold text-[#0A0A0A] block mt-0.5">
+                  B.E. Computer Science &amp; Engineering
+                </b>
+                <span className="font-body text-sm font-semibold text-[#404040]">
+                  Sri Eshwar College of Engineering (2024 – 2028)
                 </span>
-              </div>
-              <div className="font-display text-5xl font-extrabold text-[#0A0A0A] tracking-tight my-3">
-                {s.value}
-              </div>
-              <div className="font-display text-sm font-bold uppercase tracking-wide text-[#0A0A0A]">
-                {s.label}
-              </div>
+              </motion.div>
+
+              <motion.div whileTap={{ y: -4 }} className="neo-card px-6 py-5">
+                <small className="block font-bold text-[13px] uppercase tracking-wider text-[#555555]">
+                  Academic Standing &amp; Location
+                </small>
+                <b className="font-display text-[17px] font-extrabold text-[#0A0A0A] block mt-0.5">
+                  CGPA: 8.0
+                </b>
+                <span className="font-body text-sm font-semibold text-[#404040]">
+                  Up to 4th semester · {PERSONAL_INFO.location}
+                </span>
+              </motion.div>
             </div>
-          ))}
+          </div>
         </div>
 
-        {/* Skills Grid */}
-        <div className="mb-20">
-          <h3 className="font-display font-extrabold text-2xl md:text-3xl uppercase tracking-[-0.03em] text-[#0A0A0A] mb-8 text-left">
-            Skills &amp; Tech Stack
-          </h3>
+        {/* ─── 2. Technical Skills ─── */}
+        <div id="skills" className="scroll-mt-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left">
+            <div>
+              <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,52px)] leading-[1] tracking-[-0.04em] uppercase text-[#0A0A0A]">
+                Technical Skills
+              </h2>
+              <p className="font-body text-base font-medium text-[#0A0A0A] mt-3 max-w-2xl">
+                Technologies, concepts, and tools I work with across AI/ML, cloud infrastructure, backend engineering, and core computer science.
+              </p>
+            </div>
+          </div>
 
-          <div className="editorial-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {SKILLS.map((sk) => (
-              <div
-                key={sk.title}
-                data-hover-label={sk.title.toUpperCase()}
-                className="grid-cell flex flex-col justify-between cursor-none min-h-[210px] text-left"
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#5FE3EC] border-2 border-[#0A0A0A] grid place-items-center text-[#0A0A0A]">
-                    <sk.icon className="w-5 h-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SKILL_CATEGORIES.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat.title] || Code;
+              const isFeatured = Boolean(cat.featured);
+
+              return (
+                <motion.div
+                  key={cat.title}
+                  whileHover={{ y: -4 }}
+                  whileTap={{ y: -2 }}
+                  data-hover-label={cat.tag}
+                  className={`neo-card p-6 md:p-7 text-left flex flex-col justify-between cursor-none ${
+                    isFeatured
+                      ? 'md:col-span-2 lg:col-span-3 !bg-[#0A0A0A] !text-white'
+                      : ''
+                  }`}
+                >
+                  <div>
+                    <div className="flex justify-between items-center mb-5">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center ${
+                            isFeatured
+                              ? 'bg-[#5FE3EC] border-[#5FE3EC] text-[#0A0A0A]'
+                              : 'bg-[#5FE3EC] border-[#0A0A0A] text-[#0A0A0A]'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <h3
+                          className={`font-display text-xl md:text-2xl font-extrabold ${
+                            isFeatured ? 'text-white' : 'text-[#0A0A0A]'
+                          }`}
+                        >
+                          {cat.title}
+                        </h3>
+                      </div>
+
+                      <span
+                        className={`font-mono text-xs font-bold rounded-full px-3 py-0.5 border-2 ${
+                          isFeatured
+                            ? 'bg-[#5FE3EC] border-[#5FE3EC] text-[#0A0A0A]'
+                            : 'bg-[#A8F1F5] border-[#0A0A0A] text-[#0A0A0A]'
+                        }`}
+                      >
+                        {cat.tag}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {cat.items.map((item) => (
+                        <span
+                          key={item}
+                          className={`font-display text-[13.5px] font-bold px-3.5 py-1 rounded-full border-2 ${
+                            isFeatured
+                              ? 'bg-[#171717] border-[#5FE3EC] text-[#A8F1F5]'
+                              : 'bg-[#F3F3F3] border-[#0A0A0A] text-[#0A0A0A]'
+                          }`}
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <span className="font-mono text-xs font-bold bg-[#A8F1F5] border-2 border-[#0A0A0A] rounded-full px-3 py-0.5 text-[#0A0A0A]">
-                    {sk.tag}
-                  </span>
-                </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
 
+        {/* ─── 3. Current Learning & Exploration ─── */}
+        <div>
+          <div className="mb-10 text-left">
+            <div className="inline-flex items-center gap-2 bg-white border-2 border-[#0A0A0A] rounded-full px-3.5 py-1 mb-3 shadow-[3px_3px_0_#0A0A0A]">
+              <Compass size={14} className="text-[#0A0A0A]" />
+              <span className="font-mono text-xs font-bold uppercase text-[#0A0A0A]">
+                Continuous Growth
+              </span>
+            </div>
+            <h2 className="font-display font-extrabold text-[clamp(30px,4.2vw,48px)] leading-[1] tracking-[-0.04em] uppercase text-[#0A0A0A]">
+              Current Learning &amp; Exploration
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            {LEARNING_DOMAINS.map((group) => (
+              <motion.div
+                key={group.domain}
+                whileHover={{ y: -4 }}
+                whileTap={{ y: -2 }}
+                className="neo-card p-6 text-left flex flex-col justify-between"
+              >
                 <div>
-                  <h4 className="font-display text-xl font-extrabold text-[#0A0A0A] mb-2">
-                    {sk.title}
-                  </h4>
-                  <p className="font-body text-[15px] text-[#262626] leading-relaxed">
-                    {sk.desc}
-                  </p>
+                  <span className="inline-block font-mono text-xs font-bold uppercase bg-[#5FE3EC] border-2 border-[#0A0A0A] rounded-full px-3 py-0.5 text-[#0A0A0A] mb-4">
+                    Exploring
+                  </span>
+                  <h3 className="font-display text-xl font-extrabold text-[#0A0A0A] mb-4">
+                    {group.domain}
+                  </h3>
+                  <ul className="space-y-2">
+                    {group.topics.map((topic) => (
+                      <li
+                        key={topic}
+                        className="font-body text-[14.5px] font-semibold text-[#262626] flex items-center gap-2"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] flex-shrink-0" />
+                        <span>{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Timeline */}
+        {/* ─── 4. Education Timeline ─── */}
         <Timeline3D />
 
       </div>

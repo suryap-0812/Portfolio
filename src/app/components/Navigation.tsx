@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Zap } from 'lucide-react';
+import { PERSONAL_INFO } from '../data/portfolioData';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -50,7 +53,7 @@ export default function Navigation() {
           <span className="grid place-items-center w-[38px] h-[38px] bg-[#0A0A0A] text-[#5FE3EC] rounded-[10px]">
             <Zap size={19} fill="currentColor" />
           </span>
-          <span>SURYA.DEV</span>
+          <span>{PERSONAL_INFO.brand}</span>
         </button>
 
         {/* Desktop Navigation Menu */}
