@@ -72,7 +72,7 @@ export default function Hero() {
           >
             <span className="w-[11px] h-[11px] rounded-full bg-[#1FC56A] border-2 border-[#0A0A0A] animate-pulse" />
             <span className="font-display font-bold text-[14px] text-[#0A0A0A]">
-              Open to internships and junior roles
+              Open to Software Engineering Internships & Full-Time Roles
             </span>
           </motion.div>
 
