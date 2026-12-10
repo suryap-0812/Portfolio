@@ -65,9 +65,8 @@ export default function Navigation() {
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
                 data-hover-label={item.label.toUpperCase()}
-                className={`font-display font-bold text-[16px] text-[#0A0A0A] cursor-none hover:underline decoration-[3px] underline-offset-[6px] ${
-                  active ? 'underline' : ''
-                }`}
+                data-active={active}
+                className="nav-link-draw font-display font-bold text-[16px] text-[#0A0A0A] cursor-none"
               >
                 {item.label}
               </button>

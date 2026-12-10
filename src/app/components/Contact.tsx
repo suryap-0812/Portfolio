@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Mail, Phone, Github, Linkedin, Send } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -53,7 +54,13 @@ export default function Contact() {
     <>
       <section id="contact" className="relative pb-16 px-4 md:px-8 scroll-mt-24">
         <div className="w-full max-w-[1600px] mx-auto">
-          <div className="bg-white border-[2.5px] border-[#0A0A0A] rounded-[24px] shadow-[12px_12px_0_#0A0A0A] p-8 md:p-14">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="bg-white border-[2.5px] border-[#0A0A0A] rounded-[24px] shadow-[12px_12px_0_#0A0A0A] p-8 md:p-14"
+          >
 
             {/* Header */}
             <div className="text-center max-w-3xl mx-auto mb-12">
@@ -98,14 +105,20 @@ export default function Contact() {
             {/* Two-Column Info + Form */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-8 border-t-[2.5px] border-[#0A0A0A]">
               <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 text-left">
-                {CONTACT_LINKS.map((info) => (
-                  <a
+                {CONTACT_LINKS.map((info, idx) => (
+                  <motion.a
                     key={info.label}
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                    whileHover={{ x: 4 }}
+                    whileTap={{ scale: 0.98 }}
                     href={info.href}
                     target={info.external ? '_blank' : undefined}
                     rel={info.external ? 'noopener noreferrer' : undefined}
                     data-hover-label={info.label.toUpperCase()}
-                    className="flex items-center gap-4 p-4 border-[2.5px] border-[#0A0A0A] rounded-xl bg-[#A8F1F5] hover:bg-[#5FE3EC] transition-colors cursor-none"
+                    className="flex items-center gap-4 p-4 border-[2.5px] border-[#0A0A0A] rounded-xl bg-[#A8F1F5] hover:bg-[#5FE3EC] transition-colors cursor-none shadow-[3px_3px_0_#0A0A0A]"
                   >
                     <div className="w-10 h-10 rounded-lg bg-[#0A0A0A] text-[#5FE3EC] flex items-center justify-center flex-shrink-0">
                       <info.icon size={18} />
@@ -118,7 +131,7 @@ export default function Contact() {
                         {info.value}
                       </span>
                     </div>
-                  </a>
+                  </motion.a>
                 ))}
               </div>
 
@@ -194,7 +207,7 @@ export default function Contact() {
               </div>
             </div>
 
-          </div>
+          </motion.div>
         </div>
       </section>
 

@@ -42,17 +42,31 @@ export default function About() {
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 xl:gap-14 items-start">
-            <div className="neo-card p-7 md:p-9 text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45 }}
+              whileTap={{ y: -4 }}
+              className="neo-card p-7 md:p-9 text-left"
+            >
               <span className="inline-block font-mono text-xs font-bold uppercase bg-[#5FE3EC] border-2 border-[#0A0A0A] rounded-full px-3 py-0.5 text-[#0A0A0A] mb-5">
                 Engineering Background &amp; Direction
               </span>
               <p className="font-body text-[17.5px] md:text-[18.5px] text-[#0A0A0A] leading-[1.7] font-medium">
                 I&apos;m a Computer Science undergraduate passionate about building intelligent systems and solving real-world problems through technology. My interests span Machine Learning, Deep Learning, LLMs, and Agentic AI, backed by a foundation in software engineering, cloud computing, and DevOps. I enjoy exploring new technologies, developing practical projects, and continuously strengthening my core computer science fundamentals.
               </p>
-            </div>
+            </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-              <motion.div whileTap={{ y: -4 }} className="neo-card px-6 py-5 sm:col-span-2">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.06 }}
+                whileTap={{ y: -5 }}
+                className="neo-card px-6 py-5 sm:col-span-2"
+              >
                 <small className="block font-bold text-[13px] uppercase tracking-wider text-[#555555]">
                   Primary Positioning
                 </small>
@@ -61,7 +75,14 @@ export default function About() {
                 </b>
               </motion.div>
 
-              <motion.div whileTap={{ y: -4 }} className="neo-card px-6 py-5">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.12 }}
+                whileTap={{ y: -5 }}
+                className="neo-card px-6 py-5"
+              >
                 <small className="block font-bold text-[13px] uppercase tracking-wider text-[#555555]">
                   Education
                 </small>
@@ -73,7 +94,14 @@ export default function About() {
                 </span>
               </motion.div>
 
-              <motion.div whileTap={{ y: -4 }} className="neo-card px-6 py-5">
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.18 }}
+                whileTap={{ y: -5 }}
+                className="neo-card px-6 py-5"
+              >
                 <small className="block font-bold text-[13px] uppercase tracking-wider text-[#555555]">
                   Academic Standing &amp; Location
                 </small>
@@ -102,19 +130,23 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SKILL_CATEGORIES.map((cat) => {
+            {SKILL_CATEGORIES.map((cat, idx) => {
               const Icon = CATEGORY_ICONS[cat.title] || Code;
               const isFeatured = Boolean(cat.featured);
 
               return (
                 <motion.div
                   key={cat.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25) }}
                   whileHover={{ y: -4 }}
-                  whileTap={{ y: -2 }}
+                  whileTap={{ y: -7, scale: 0.99 }}
                   data-hover-label={cat.tag}
                   className={`neo-card p-6 md:p-7 text-left flex flex-col justify-between cursor-none ${
                     isFeatured
-                      ? 'md:col-span-2 lg:col-span-3 !bg-[#0A0A0A] !text-white'
+                      ? 'md:col-span-2 lg:col-span-3 !bg-[#0A0A0A] !text-white hover:!bg-[#111111]'
                       : ''
                   }`}
                 >
@@ -154,7 +186,7 @@ export default function About() {
                       {cat.items.map((item) => (
                         <span
                           key={item}
-                          className={`font-display text-[13.5px] font-bold px-3.5 py-1 rounded-full border-2 ${
+                          className={`font-display text-[13.5px] font-bold px-3.5 py-1 rounded-full border-2 transition-transform duration-150 hover:-translate-y-0.5 hover:scale-[1.03] ${
                             isFeatured
                               ? 'bg-[#171717] border-[#5FE3EC] text-[#A8F1F5]'
                               : 'bg-[#F3F3F3] border-[#0A0A0A] text-[#0A0A0A]'
@@ -186,9 +218,13 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {LEARNING_DOMAINS.map((group) => (
+            {LEARNING_DOMAINS.map((group, idx) => (
               <motion.div
                 key={group.domain}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 whileHover={{ y: -4 }}
                 whileTap={{ y: -2 }}
                 className="neo-card p-6 text-left flex flex-col justify-between"
