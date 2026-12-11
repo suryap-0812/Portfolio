@@ -46,8 +46,8 @@ export default function Navigation() {
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       className={`sticky top-0 z-50 transition-colors duration-300 border-b ${
         scrolled
-          ? 'bg-[#F5F3EE]/92 backdrop-blur-md border-[#0C0C0C]/15'
-          : 'bg-[#F5F3EE] border-transparent'
+          ? 'bg-[#5FE3EC]/92 backdrop-blur-md border-[#0C0C0C]/20'
+          : 'bg-[#5FE3EC] border-[#0C0C0C]/10'
       }`}
     >
       <div className="w-full max-w-[1600px] mx-auto px-5 md:px-10 h-[76px] flex items-center justify-between">
@@ -57,7 +57,7 @@ export default function Navigation() {
           className="flex items-center gap-3 font-display font-extrabold text-[19px] tracking-tight text-[#0C0C0C] cursor-none"
           data-hover-label="HOME"
         >
-          <span className="w-3 h-3 rounded-full bg-[#00D8E8] border border-[#0C0C0C]" />
+          <span className="w-3 h-3 rounded-full bg-white border-2 border-[#0C0C0C]" />
           <span>{PERSONAL_INFO.brand}</span>
         </button>
 

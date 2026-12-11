@@ -18,9 +18,9 @@ export default function CustomCursor() {
       if (labelText) {
         gsap.to(r, { width: 84, height: 84, duration: 0.28, ease: 'power2.out' });
         gsap.to(rv, {
-          backgroundColor: '#5FE3EC',
+          backgroundColor: '#FFFFFF',
           borderColor: '#0C0C0C',
-          borderWidth: 1.5,
+          borderWidth: 2,
           duration: 0.28,
           ease: 'power2.out',
         });
@@ -29,8 +29,8 @@ export default function CustomCursor() {
       } else {
         gsap.to(r, { width: 54, height: 54, duration: 0.28, ease: 'power2.out' });
         gsap.to(rv, {
-          backgroundColor: 'rgba(95, 227, 236, 0.22)',
-          borderColor: '#00D8E8',
+          backgroundColor: 'rgba(255, 255, 255, 0.35)',
+          borderColor: '#0C0C0C',
           borderWidth: 1.5,
           duration: 0.28,
           ease: 'power2.out',
@@ -41,7 +41,7 @@ export default function CustomCursor() {
     } else if (state === 'click') {
       gsap.to(r, { width: 46, height: 46, duration: 0.18, ease: 'power3.out' });
       gsap.to(rv, {
-        backgroundColor: 'rgba(0, 216, 232, 0.35)',
+        backgroundColor: 'rgba(95, 227, 236, 0.4)',
         borderColor: '#0C0C0C',
         borderWidth: 2,
         duration: 0.18,
@@ -53,7 +53,7 @@ export default function CustomCursor() {
       gsap.to(r, { width: 32, height: 32, duration: 0.28, ease: 'power2.out' });
       gsap.to(rv, {
         backgroundColor: 'transparent',
-        borderColor: 'rgba(0, 216, 232, 0.85)',
+        borderColor: '#0C0C0C',
         borderWidth: 1.5,
         duration: 0.28,
         ease: 'power2.out',
@@ -131,8 +131,9 @@ export default function CustomCursor() {
           top: 0,
           width: 7,
           height: 7,
-          background: '#00D8E8',
+          background: '#0C0C0C',
           borderRadius: '50%',
+          boxShadow: '0 0 0 1.5px rgba(255, 255, 255, 0.65)',
           pointerEvents: 'none',
           zIndex: 9999,
           transform: 'translate(-50%, -50%)',
@@ -161,7 +162,8 @@ export default function CustomCursor() {
             position: 'absolute',
             inset: 0,
             borderRadius: '50%',
-            border: '1.5px solid rgba(0, 216, 232, 0.85)',
+            border: '1.5px solid #0C0C0C',
+            boxShadow: '0 0 0 1px rgba(255, 255, 255, 0.45)',
             pointerEvents: 'none',
           }}
         />

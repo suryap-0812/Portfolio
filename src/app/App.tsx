@@ -24,7 +24,7 @@ export default function App() {
         {isLoading && <LoadingScreen key="loading" />}
       </AnimatePresence>
 
-      <div className="min-h-screen bg-[#F5F3EE] text-[#0C0C0C] overflow-x-clip relative">
+      <div className="min-h-screen text-[#0C0C0C] overflow-x-clip relative">
         <Navigation />
         <main>
           <Hero />

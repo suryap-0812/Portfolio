@@ -164,16 +164,16 @@ export default function Work() {
                     data-project-visual
                     className={`lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
                   >
-                    <div className="border border-white/15 bg-[#141414] p-6 md:p-8 transition-all duration-300 group-hover:border-[#5FE3EC]/60 group-hover:-translate-y-1">
-                      <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6 font-mono text-xs uppercase tracking-wider">
-                        <span className="text-[#5FE3EC]">SYSTEM_PIPELINE // 0{index + 1}</span>
-                        <span className="text-[#A8A59E]">{project.architecture.length} STAGES</span>
+                    <div className="border-[2.5px] border-[#5FE3EC] rounded-2xl bg-[#141414] shadow-[6px_6px_0_#5FE3EC] p-6 md:p-8 transition-all duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[9px_9px_0_#5FE3EC]">
+                      <div className="flex items-center justify-between border-b border-white/15 pb-4 mb-6 font-mono text-xs uppercase tracking-wider">
+                        <span className="text-[#5FE3EC] font-bold">SYSTEM_PIPELINE // 0{index + 1}</span>
+                        <span className="text-[#A8F1F5]">{project.architecture.length} STAGES</span>
                       </div>
 
                       <div className="space-y-4">
                         {project.architecture.map((node, nIdx) => (
                           <div key={node.name}>
-                            <div className="border border-white/15 bg-[#0C0C0C] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group-hover:border-white/30 transition-colors">
+                            <div className="border-2 border-white/20 rounded-xl bg-[#0C0C0C] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group-hover:border-[#5FE3EC]/50 transition-colors">
                               <div className="flex items-center gap-3">
                                 <span className="font-mono text-xs font-bold text-[#5FE3EC]">
                                   0{nIdx + 1}
@@ -229,7 +229,7 @@ export default function Work() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="border border-white/15 bg-[#141414] p-7 md:p-10 text-left"
+              className="border-[2.5px] border-[#5FE3EC] rounded-2xl shadow-[6px_6px_0_#5FE3EC] bg-[#141414] p-7 md:p-10 text-left"
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-white/10 pb-6 mb-8">
                 <div>
@@ -298,19 +298,19 @@ export default function Work() {
               exit={{ scale: 0.96, opacity: 0, y: 12 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto bg-[#F5F3EE] text-[#0C0C0C] border border-[#0C0C0C] p-6 md:p-10 text-left"
+              className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto bg-white text-[#0C0C0C] border-[3px] border-[#0C0C0C] rounded-[20px] shadow-[12px_12px_0_#0C0C0C] p-6 md:p-10 text-left"
             >
               <button
                 onClick={() => setActiveProject(null)}
                 aria-label="Close project details"
                 data-hover-label="CLOSE"
-                className="absolute right-6 top-6 p-2.5 rounded-full border border-[#0C0C0C]/30 hover:bg-[#0C0C0C] hover:text-[#F5F3EE] transition-colors cursor-none"
+                className="absolute right-6 top-6 p-2.5 rounded-full border border-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-white transition-colors cursor-none"
               >
                 <X size={16} />
               </button>
 
               <div className="flex flex-wrap items-center gap-3 mb-4 pr-12 font-mono text-xs uppercase tracking-wider">
-                <span className="text-[#52504A] font-semibold">{activeProject.category}</span>
+                <span className="text-[#133A3F] font-semibold">{activeProject.category}</span>
                 {activeProject.status && (
                   <span className="px-3 py-0.5 rounded-full bg-[#0C0C0C] text-[#5FE3EC] font-bold">
                     {activeProject.status}
@@ -327,21 +327,21 @@ export default function Work() {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div className="border border-[#0C0C0C]/20 p-5 bg-[#ECE8DF]/60">
+                <div className="border border-[#0C0C0C] p-5 bg-[#A8F1F5]">
                   <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#0C0C0C] mb-3">
                     {activeProject.contributionsTitle}
                   </h4>
                   <ul className="space-y-2.5">
                     {activeProject.contributions.map((c) => (
-                      <li key={c} className="font-body text-sm text-[#161616] flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00A8B5] mt-2 flex-shrink-0" />
+                      <li key={c} className="font-body text-sm text-[#0C0C0C] flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0C0C0C] mt-2 flex-shrink-0" />
                         <span>{c}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="border border-[#0C0C0C] p-5 bg-[#0C0C0C] text-[#F5F3EE]">
+                <div className="border border-[#0C0C0C] p-5 bg-[#0C0C0C] text-white">
                   <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#5FE3EC] mb-3 flex items-center gap-2">
                     <Layers size={14} /> System Architecture
                   </h4>
@@ -359,14 +359,14 @@ export default function Work() {
               </div>
 
               <div>
-                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#52504A] mb-3">
+                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#133A3F] mb-3">
                   Technologies
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {activeProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono text-xs px-3 py-1 rounded-full border border-[#0C0C0C]/25 bg-white text-[#0C0C0C]"
+                      className="font-mono text-xs px-3 py-1 rounded-full border border-[#0C0C0C] bg-[#5FE3EC] text-[#0C0C0C] font-semibold"
                     >
                       {tag}
                     </span>
