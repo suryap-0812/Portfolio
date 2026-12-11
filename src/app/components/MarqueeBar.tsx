@@ -4,82 +4,79 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SKILLS = [
-  'Python',
-  'C++',
-  'Machine Learning',
-  'Deep Learning',
-  'LLMs',
-  'Agentic AI',
-  'RAG',
-  'FastAPI',
-  'Docker',
-  'Kubernetes',
-  'AWS',
-  'PostgreSQL',
+const TERMS = [
+  { text: 'MACHINE LEARNING', italic: false },
+  { text: 'Agentic AI', italic: true },
+  { text: 'LARGE LANGUAGE MODELS', italic: false },
+  { text: 'Cloud & DevOps', italic: true },
+  { text: 'RETRIEVAL-AUGMENTED GENERATION', italic: false },
+  { text: 'System Design', italic: true },
+  { text: 'DEEP LEARNING', italic: false },
+  { text: 'MLOps', italic: true },
 ];
 
 export default function MarqueeBar() {
-    const trackRef = useRef<HTMLDivElement>(null);
-    const containerRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        if (!trackRef.current || !containerRef.current) return;
+  useEffect(() => {
+    if (!trackRef.current || !containerRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        const track = trackRef.current;
-        const totalW = track.scrollWidth / 2;
+    const ctx = gsap.context(() => {
+      const track = trackRef.current!;
+      const totalW = track.scrollWidth / 2;
 
-        const tl = gsap.to(track, {
-            x: -totalW,
-            ease: "none",
-            duration: 18,
-            repeat: -1,
-        });
+      const tl = gsap.to(track, {
+        x: -totalW,
+        ease: 'none',
+        duration: 24,
+        repeat: -1,
+      });
 
-        ScrollTrigger.create({
-            trigger: containerRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            onUpdate: (self) => {
-                const velocity = Math.abs(self.getVelocity());
-                const timeScale = 1 + velocity / 150;
-                gsap.to(tl, {
-                    timeScale: timeScale,
-                    duration: 0.1,
-                    overwrite: "auto"
-                });
+      ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: (self) => {
+          const velocity = Math.abs(self.getVelocity());
+          const timeScale = 1 + Math.min(velocity / 140, 4);
+          gsap.to(tl, { timeScale, duration: 0.15, overwrite: 'auto' });
+          gsap.to(tl, { timeScale: 1, delay: 0.2, duration: 0.6, overwrite: 'auto' });
+        },
+      });
+    }, containerRef);
 
-                gsap.to(tl, {
-                    timeScale: 1,
-                    delay: 0.2,
-                    duration: 0.5,
-                    overwrite: "auto"
-                });
-            }
-        });
+    return () => ctx.revert();
+  }, []);
 
-        return () => {
-            tl.kill();
-            ScrollTrigger.getAll().forEach(t => t.kill());
-        };
-    }, []);
+  const items = Array.from({ length: 4 }).flatMap(() => TERMS);
 
-    const items = Array.from({ length: 4 }).flatMap(() => SKILLS);
-
-    return (
-        <div
-            ref={containerRef}
-            aria-label="Skills"
-            className="relative overflow-hidden py-4 select-none bg-[#0A0A0A] border-y-[2.5px] border-[#0A0A0A] text-[#5FE3EC]"
-        >
-            <div ref={trackRef} className="flex items-center gap-10 whitespace-nowrap will-change-transform w-max font-display font-extrabold text-[26px] md:text-[28px] uppercase tracking-[-0.01em]">
-                {items.map((skill, i) => (
-                    <span key={i} className="inline-flex items-center gap-10 flex-shrink-0">
-                        <span>{skill}</span>
-                        <span className="text-white text-xl" aria-hidden="true">✦</span>
-                    </span>
-                ))}
-            </div>
-        </div>
-    );
+  return (
+    <div
+      ref={containerRef}
+      aria-label="Core Focus Areas"
+      className="relative overflow-hidden py-5 select-none bg-[#0C0C0C] border-y border-white/15 text-[#F5F3EE]"
+    >
+      <div
+        ref={trackRef}
+        className="flex items-center gap-10 whitespace-nowrap will-change-transform w-max"
+      >
+        {items.map((item, i) => (
+          <span key={i} className="inline-flex items-center gap-10 flex-shrink-0">
+            <span
+              className={
+                item.italic
+                  ? 'font-serif italic text-[28px] md:text-[34px] text-[#5FE3EC]'
+                  : 'font-display font-bold text-[20px] md:text-[24px] tracking-tight uppercase text-[#F5F3EE]'
+              }
+            >
+              {item.text}
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5FE3EC]" aria-hidden="true" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 }

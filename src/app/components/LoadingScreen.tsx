@@ -1,24 +1,19 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Code2 } from 'lucide-react';
 
 export default function LoadingScreen() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     let startTime: number | null = null;
-    const duration = 900; // Fast, crisp load counter
+    const duration = 900;
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
       const progressValue = Math.min(elapsed / duration, 1);
-      
-      // Custom cubic easeOut for natural decelerating count speed
-      const easeProgress = 1 - Math.pow(1 - progressValue, 3); 
-      const currentProgress = Math.floor(easeProgress * 100);
-      
-      setProgress(currentProgress);
+      const easeProgress = 1 - Math.pow(1 - progressValue, 3);
+      setProgress(Math.floor(easeProgress * 100));
 
       if (progressValue < 1) {
         requestAnimationFrame(animate);
@@ -34,66 +29,47 @@ export default function LoadingScreen() {
   return (
     <motion.div
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.9, delay: 0.4 }}
+      transition={{ duration: 0.65, delay: 0.25 }}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
     >
-      {/* ── Shutter exit panels ── */}
+      {/* Editorial curtain panels */}
       <motion.div
-        initial={{ x: '0%' }}
-        exit={{ x: '-100%' }}
-        transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute left-0 top-0 w-1/2 h-full bg-[#5FE3EC] border-r-[2.5px] border-[#0A0A0A]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(10, 10, 10, 0.22) 1.4px, transparent 1.6px)',
-          backgroundSize: '22px 22px',
-        }}
+        initial={{ y: '0%' }}
+        exit={{ y: '-100%' }}
+        transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#0C0C0C] border-b border-white/10"
       />
       <motion.div
-        initial={{ x: '0%' }}
-        exit={{ x: '100%' }}
-        transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute right-0 top-0 w-1/2 h-full bg-[#5FE3EC] border-l-[2.5px] border-[#0A0A0A]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(10, 10, 10, 0.22) 1.4px, transparent 1.6px)',
-          backgroundSize: '22px 22px',
-        }}
+        initial={{ y: '0%' }}
+        exit={{ y: '100%' }}
+        transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#0C0C0C] border-t border-white/10"
       />
 
-      {/* ── Content container ── */}
+      {/* Center Editorial Mark */}
       <motion.div
-        exit={{ opacity: 0, scale: 0.92 }}
-        transition={{ duration: 0.4, ease: 'easeInOut' }}
-        className="relative z-10 text-center flex flex-col items-center justify-center bg-white border-[2.5px] border-[#0A0A0A] rounded-[20px] shadow-[10px_10px_0_#0A0A0A] px-10 py-9 mx-4"
+        exit={{ opacity: 0, scale: 0.96 }}
+        transition={{ duration: 0.3, ease: 'easeInOut' }}
+        className="relative z-10 w-full max-w-xl px-8 flex flex-col items-center text-center"
       >
-        {/* Icon */}
-        <div className="mb-5 p-4 rounded-[14px] bg-[#0A0A0A] text-[#5FE3EC] border-[2.5px] border-[#0A0A0A]">
-          <Code2 className="w-9 h-9" />
-        </div>
+        <p className="font-mono text-xs tracking-[0.28em] uppercase text-[#5FE3EC] mb-4">
+          [ PORTFOLIO // 2026 ]
+        </p>
 
-        {/* Heading */}
-        <h1 className="font-display tracking-[-0.03em] text-2xl md:text-3xl mb-3 uppercase text-[#0A0A0A] font-extrabold">
-          SURYA.DEV
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight uppercase text-[#F5F3EE] mb-2">
+          SURYA <span className="font-serif italic font-normal lowercase text-[#5FE3EC]">p.</span>
         </h1>
 
-        {/* Counting Percentage */}
-        <div className="relative h-16 overflow-hidden flex items-center justify-center select-none mb-3">
-          <span className="font-display text-5xl md:text-6xl text-[#0A0A0A] font-extrabold tracking-tight">
-            {progress}%
-          </span>
+        <div className="font-mono text-5xl sm:text-6xl font-bold text-[#F5F3EE] tabular-nums my-6">
+          {String(progress).padStart(2, '0')}%
         </div>
 
-        {/* Neo-brutalist progress bar */}
-        <div className="relative w-64 h-3 bg-[#A8F1F5] border-[2.5px] border-[#0A0A0A] rounded-full overflow-hidden mb-4">
+        <div className="w-56 h-[2px] bg-white/15 overflow-hidden">
           <div
-            className="absolute left-0 top-0 h-full bg-[#0A0A0A] transition-all duration-75"
+            className="h-full bg-[#5FE3EC] transition-all duration-75"
             style={{ width: `${progress}%` }}
           />
         </div>
-
-        {/* Status indicator line */}
-        <p className="font-mono text-xs tracking-[0.14em] uppercase text-[#0A0A0A] font-semibold">
-          {progress < 30 ? 'connecting_modules' : progress < 70 ? 'loading_workspace' : progress < 100 ? 'resolving_assets' : 'ready'}
-        </p>
       </motion.div>
     </motion.div>
   );

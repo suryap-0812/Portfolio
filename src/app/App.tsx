@@ -13,18 +13,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1200);
-    
-    // Initialize theme
-    const saved = localStorage.getItem('theme') || 'dark';
-    if (saved === 'light') {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    }
-
+    const timer = setTimeout(() => setIsLoading(false), 1100);
     return () => clearTimeout(timer);
   }, []);
 
@@ -35,16 +24,13 @@ export default function App() {
         {isLoading && <LoadingScreen key="loading" />}
       </AnimatePresence>
 
-      <div
-        className="min-h-screen text-[#0A0A0A] overflow-x-hidden relative"
-      >
+      <div className="min-h-screen bg-[#F5F3EE] text-[#0C0C0C] overflow-x-clip relative">
         <Navigation />
         <main>
           <Hero />
           <MarqueeBar />
           <About />
           <Work />
-          <MarqueeBar />
           <Contact />
         </main>
       </div>
